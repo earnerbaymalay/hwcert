@@ -59,12 +59,16 @@ impl Backend {
             "candle" => Ok(Backend::Candle),
             #[cfg(feature = "llama")]
             "llama.cpp" => Ok(Backend::LlamaCpp),
+            #[cfg(not(feature = "llama"))]
+            "llama.cpp" => Err(BenchError::Config(
+                "backend 'llama.cpp' is not compiled in (rebuild with --features llama)".to_string(),
+            )),
             #[cfg(feature = "onnx")]
             "onnx" => Ok(Backend::OnnxRuntime),
-            "llama.cpp" | "onnx" => Err(BenchError::Config(format!(
-                "backend '{name}' is not compiled in (rebuild with --features {})",
-                if name == "onnx" { "onnx" } else { "llama" }
-            ))),
+            #[cfg(not(feature = "onnx"))]
+            "onnx" => Err(BenchError::Config(
+                "backend 'onnx' is not compiled in (rebuild with --features onnx)".to_string(),
+            )),
             other => Err(BenchError::Config(format!("unknown backend '{other}' (ollama, candle, llama.cpp, onnx)"))),
         }
     }

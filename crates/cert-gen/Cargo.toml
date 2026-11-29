@@ -9,7 +9,7 @@ description = "Certificate generation: Ed25519 signing, QR codes, PDF certificat
 [dependencies]
 ed25519-dalek = { workspace = true }
 qrcodegen = { workspace = true }
-printpdf = { workspace = true }
+lopdf = { workspace = true }
 chrono = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

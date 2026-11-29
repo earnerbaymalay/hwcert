@@ -38,15 +38,15 @@ clap = { version = "4", features = ["derive", "env", "cargo", "help"] }
 sysinfo = "0.30"
 nvml-wrapper = "0.6"
 # smartctl = "0.2"  # Removed - not available on crates.io
-usb-ids = "0.1"
+usb-ids = "1"
 # nvme = "0.3"  # Removed - not available on crates.io
 
 # Stress testing
 
 # LLM Bench
 llama-cpp-2 = "0.1"
-tokenizers = { version = "0.19", default-features = false, features = ["onig"] }
-candle-core = "0.8"
+tokenizers = { version = "0.23", default-features = false, features = ["onig"] }
+candle-core = "0.11"
 
 # Firmware
 # uefi-rs = "0.2"  # Removed - not available on crates.io
@@ -60,7 +60,7 @@ palexus-brain-schema = { git = "https://github.com/earnerbaymalay/palexus-shared
 # Cert Gen
 ed25519-dalek = "2"
 qrcodegen = "1.8"
-printpdf = "0.6"
+lopdf = { version = "0.47", default-features = false }
 chrono = { version = "0.4", features = ["serde"] }
 
 # Tauri
