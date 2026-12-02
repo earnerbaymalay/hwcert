@@ -43,4 +43,7 @@ Optional features: `nvml` (hw-inventory), `gpu` (hw-stress), `llama` / `onnx` (l
 
 ## License
 
-MIT OR Apache-2.0
+Licensed under the [Apache License 2.0](LICENSE). You may use, modify and redistribute this project, including commercially, provided you keep the copyright notice and the [NOTICE](NOTICE) file, credit the original project and author (earnerbaymalay), and state any changes you made. The name "HWCert" and related branding are not licensed for use as the name of a derivative product.
+
+If you build on HWCert, please link to https://github.com/earnerbaymalay/hwcert in your README or credits screen.
+
