@@ -2,6 +2,15 @@
 
 Offline hardware diagnostics for IT techs: inventory a machine, stress it, benchmark a local LLM on it, check firmware, then issue an Ed25519-signed certificate (JSON + QR + PDF) that anyone can verify at [earnerbaymalay.github.io/hwcert-verifier](https://earnerbaymalay.github.io/hwcert-verifier/).
 
+## Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Rust (cargo) | 1.75+ | building the crates |
+| Git | any | clone / dependencies |
+
+Run `node scripts/prereqs.mjs` for a guided check (needs Node.js 18+): it reports what is missing, shows the exact install command for your OS and asks before running it (`--check` report-only, `--yes` accept all). No sibling repositories or specific folder layout are required.
+
 ## Crates
 
 | Crate | What it does | Status |
