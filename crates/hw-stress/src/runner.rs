@@ -1,11 +1,11 @@
 //! Stress test runner
 
-use crate::{Result, StressTestConfig, StressTestResults, ThermalMonitor};
-use chrono::Utc;
 use crate::cpu::CpuStress;
 use crate::disk::DiskStress;
 use crate::gpu::GpuStress;
 use crate::memory::MemoryStress;
+use crate::{Result, StressTestConfig, StressTestResults, ThermalMonitor};
+use chrono::Utc;
 use std::time::Duration;
 use uuid::Uuid;
 

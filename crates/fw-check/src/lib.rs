@@ -4,9 +4,9 @@
 pub mod database;
 pub mod smbios;
 
-use chrono::{DateTime, Utc};
 pub use crate::database::FirmwareDatabase;
 pub use crate::smbios::SmbiosInfo;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use uuid::Uuid;

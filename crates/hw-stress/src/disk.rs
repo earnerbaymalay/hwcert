@@ -55,8 +55,6 @@ impl DiskStress {
             .map(|_| {
                 let test_file = test_file.clone();
                 let pattern = pattern.clone();
-                let block_size = block_size;
-                let fsync = fsync;
                 let read_bytes = read_bytes.clone();
                 let write_bytes = write_bytes.clone();
                 let read_ops = read_ops.clone();
@@ -127,11 +125,16 @@ impl DiskStress {
     }
 
     fn create_test_file(path: &Path, size: u64) -> Result<()> {
-        let file = OpenOptions::new().create(true).write(true).open(path)?;
+        let file = OpenOptions::new()
+            .create(true)
+            .write(true)
+            .truncate(true)
+            .open(path)?;
         file.set_len(size)?;
         Ok(())
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn worker_loop(
         path: std::path::PathBuf,
         pattern: DiskPattern,
@@ -160,9 +163,7 @@ impl DiskStress {
             let offset = match pattern {
                 DiskPattern::SequentialRead | DiskPattern::SequentialWrite => {
                     // Sequential - round robin
-                    let offset =
-                        rng.gen_range(0..file_size / block_size as u64) * block_size as u64;
-                    offset
+                    rng.gen_range(0..file_size / block_size as u64) * block_size as u64
                 }
                 DiskPattern::RandomRead | DiskPattern::RandomWrite | DiskPattern::Mixed => {
                     rng.gen_range(0..file_size / block_size as u64) * block_size as u64

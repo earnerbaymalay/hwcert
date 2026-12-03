@@ -160,8 +160,7 @@ mod cert {
 
     #[tauri::command]
     pub async fn generate_certificate_cmd(input: CertInput) -> Result<Certificate, String> {
-        let key_pair =
-            KeyPair::from_pkcs8(&input.private_key_pkcs8).map_err(|e| e.to_string())?;
+        let key_pair = KeyPair::from_pkcs8(&input.private_key_pkcs8).map_err(|e| e.to_string())?;
 
         let result = match input.cert_type.as_str() {
             "hardware" => generate_hardware_attestation(&input.payload, &key_pair).await,

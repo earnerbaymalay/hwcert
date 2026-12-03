@@ -32,7 +32,6 @@ pub enum BatteryState {
 }
 
 pub fn gather_battery_info() -> Result<Vec<BatteryInfo>> {
-
     let batteries = Vec::new();
 
     // sysinfo doesn't expose detailed battery info directly

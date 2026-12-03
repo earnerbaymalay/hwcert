@@ -1,8 +1,8 @@
 //! GPU stress testing
 
-use crate::{GpuStressConfig, GpuStressResult, Result};
 #[cfg(not(feature = "gpu"))]
 use crate::StressError;
+use crate::{GpuStressConfig, GpuStressResult, Result};
 use std::time::Duration;
 
 pub struct GpuStress {

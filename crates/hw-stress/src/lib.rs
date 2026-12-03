@@ -8,13 +8,13 @@ pub mod memory;
 pub mod runner;
 pub mod thermal;
 
-use chrono::{DateTime, Utc};
 pub use crate::cpu::CpuStress;
 pub use crate::disk::DiskStress;
 pub use crate::gpu::GpuStress;
 pub use crate::memory::MemoryStress;
 pub use crate::runner::StressRunner;
 pub use crate::thermal::ThermalMonitor;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use uuid::Uuid;

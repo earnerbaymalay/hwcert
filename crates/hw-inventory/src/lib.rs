@@ -10,7 +10,6 @@ pub mod storage;
 pub mod system;
 pub mod usb;
 
-use chrono::{DateTime, Utc};
 pub use crate::battery::BatteryInfo;
 pub use crate::cpu::CpuInfo;
 pub use crate::gpu::GpuInfo;
@@ -19,6 +18,7 @@ pub use crate::pci::PciDevice;
 pub use crate::storage::StorageInfo;
 pub use crate::system::SystemInfo;
 pub use crate::usb::UsbDevice;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use uuid::Uuid;

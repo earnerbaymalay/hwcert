@@ -15,15 +15,29 @@ impl TokenMetrics {
     }
 }
 
+impl Default for TokenMetrics {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl LatencyMetrics {
     /// Summary of per-run latencies in milliseconds (nearest-rank percentiles; zeros if empty).
     pub fn from_latencies_ms(latencies: &[f64]) -> Self {
         if latencies.is_empty() {
-            return Self { avg_ms: 0.0, p50_ms: 0.0, p90_ms: 0.0, p99_ms: 0.0, max_ms: 0.0 };
+            return Self {
+                avg_ms: 0.0,
+                p50_ms: 0.0,
+                p90_ms: 0.0,
+                p99_ms: 0.0,
+                max_ms: 0.0,
+            };
         }
         let mut sorted = latencies.to_vec();
         sorted.sort_by(|a, b| a.total_cmp(b));
-        let pct = |p: f64| sorted[((p / 100.0 * sorted.len() as f64).ceil() as usize).clamp(1, sorted.len()) - 1];
+        let pct = |p: f64| {
+            sorted[((p / 100.0 * sorted.len() as f64).ceil() as usize).clamp(1, sorted.len()) - 1]
+        };
         Self {
             avg_ms: sorted.iter().sum::<f64>() / sorted.len() as f64,
             p50_ms: pct(50.0),
@@ -45,6 +59,12 @@ impl MemoryUsage {
     }
 }
 
+impl Default for MemoryUsage {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl GpuUsage {
     pub fn new() -> Self {
         Self {
@@ -58,6 +78,12 @@ impl GpuUsage {
     }
 }
 
+impl Default for GpuUsage {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -65,7 +91,10 @@ mod tests {
     #[test]
     fn latency_percentiles() {
         let l = LatencyMetrics::from_latencies_ms(&[40.0, 10.0, 30.0, 20.0]);
-        assert_eq!((l.avg_ms, l.p50_ms, l.p90_ms, l.max_ms), (25.0, 20.0, 40.0, 40.0));
+        assert_eq!(
+            (l.avg_ms, l.p50_ms, l.p90_ms, l.max_ms),
+            (25.0, 20.0, 40.0, 40.0)
+        );
         assert_eq!(LatencyMetrics::from_latencies_ms(&[]).max_ms, 0.0);
     }
 }

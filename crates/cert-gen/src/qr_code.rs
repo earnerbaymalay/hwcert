@@ -31,7 +31,10 @@ pub fn generate_qr_code_png(data: &str, scale: usize) -> Result<Vec<u8>> {
             if !qr.get_module(x, y) {
                 continue;
             }
-            let (px, py) = ((x + QUIET_ZONE) as usize * scale, (y + QUIET_ZONE) as usize * scale);
+            let (px, py) = (
+                (x + QUIET_ZONE) as usize * scale,
+                (y + QUIET_ZONE) as usize * scale,
+            );
             for row in py..py + scale {
                 pixels[row * side + px..row * side + px + scale].fill(0);
             }

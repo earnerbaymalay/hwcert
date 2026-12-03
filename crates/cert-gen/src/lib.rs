@@ -163,4 +163,51 @@ mod tests {
         let sig = key_pair.sign(data);
         assert!(key_pair.verify(data, &sig).is_ok());
     }
+
+    #[tokio::test]
+    async fn test_verify_certificate_valid_tampered_and_wrong_key() {
+        let key_pair = KeyPair::generate();
+        let other_key = KeyPair::generate();
+        let payload = serde_json::json!({
+            "cpu": {"brand": "Test CPU", "cores": 8},
+            "memory": {"total_gb": 32.0}
+        });
+
+        let cert = generate_hardware_attestation(&payload, &key_pair)
+            .await
+            .expect("generate cert");
+
+        // Valid signature passes
+        assert!(verify_certificate(&cert, &key_pair.verifying_key_bytes()).unwrap());
+
+        // Tampered payload fails with a verification error
+        let mut tampered = cert.clone();
+        tampered.payload["hardware_inventory"]["cpu"]["brand"] = serde_json::json!("Tampered CPU");
+        assert!(matches!(
+            verify_certificate(&tampered, &key_pair.verifying_key_bytes()),
+            Err(CertError::Verification(_))
+        ));
+
+        // Wrong public key fails with a verification error
+        assert!(matches!(
+            verify_certificate(&cert, &other_key.verifying_key_bytes()),
+            Err(CertError::Verification(_))
+        ));
+    }
+
+    #[tokio::test]
+    async fn test_firmware_and_stress_certificates_verify() {
+        let key_pair = KeyPair::from_seed(&[7u8; 32]);
+        let fw_cert =
+            generate_firmware_verification(&serde_json::json!({"bios": "1.2.3"}), &key_pair)
+                .await
+                .expect("fw cert");
+        assert!(verify_certificate(&fw_cert, &key_pair.verifying_key_bytes()).unwrap());
+
+        let stress_cert =
+            generate_stress_test_certificate(&serde_json::json!({"passed": true}), &key_pair)
+                .await
+                .expect("stress cert");
+        assert!(verify_certificate(&stress_cert, &key_pair.verifying_key_bytes()).unwrap());
+    }
 }
