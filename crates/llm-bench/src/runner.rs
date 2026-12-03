@@ -1,7 +1,7 @@
 //! Benchmark runner
 
-use crate::{BenchConfig, BenchResult, LatencyMetrics, MemoryUsage, Result, TokenMetrics};
 use crate::candle::CandleRunner;
+use crate::{BenchConfig, BenchResult, LatencyMetrics, MemoryUsage, Result, TokenMetrics};
 use chrono::Utc;
 use uuid::Uuid;
 
@@ -69,7 +69,9 @@ impl BenchRunner {
             gpu_usage: None,
             // No metrics are measured for stub backends, so never report a pass.
             passed: false,
-            errors: vec!["backend inference not implemented yet; use the ollama backend".to_string()],
+            errors: vec![
+                "backend inference not implemented yet; use the ollama backend".to_string(),
+            ],
         })
     }
 }

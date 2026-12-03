@@ -46,7 +46,10 @@ impl ThermalMonitor {
                 };
 
                 let over_limit = thermal_limit.is_some_and(|limit| {
-                    [cpu_temp, gpu_temp].into_iter().flatten().any(|t| t > limit)
+                    [cpu_temp, gpu_temp]
+                        .into_iter()
+                        .flatten()
+                        .any(|t| t > limit)
                 });
                 if let Ok(mut log) = readings.lock() {
                     log.push(reading);

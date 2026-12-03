@@ -1,4 +1,4 @@
-use cert_gen::{KeyPair, Certificate};
+use cert_gen::{Certificate, KeyPair};
 use clap::{Parser, Subcommand, ValueEnum};
 use fw_check::gather_firmware_report_with;
 use hw_inventory::gather_inventory;
@@ -228,7 +228,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     threads: if cpu_threads > 0 {
                         cpu_threads
                     } else {
-                        std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1)
+                        std::thread::available_parallelism()
+                            .map(|n| n.get())
+                            .unwrap_or(1)
                     },
                     workload: CpuWorkload::Mixed,
                     affinity: None,
@@ -245,7 +247,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         size_gb: gb,
                         pattern: hw_stress::DiskPattern::Mixed,
                         block_size: 4096,
-                        threads: std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1),
+                        threads: std::thread::available_parallelism()
+                            .map(|n| n.get())
+                            .unwrap_or(1),
                         fsync: true,
                     }),
                 gpu: None,
@@ -384,7 +388,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             std::fs::write(&pub_path, key_pair.verifying_key_bytes())?;
 
             println!("Key pair generated: {}", output.display());
-            println!("Public key ({}): {}", PathBuf::from(&pub_path).display(), key_pair.verifying_key_bytes());
+            println!(
+                "Public key ({}): {}",
+                PathBuf::from(&pub_path).display(),
+                key_pair.verifying_key_bytes()
+            );
         }
 
         Commands::Verify { cert, pubkey } => {

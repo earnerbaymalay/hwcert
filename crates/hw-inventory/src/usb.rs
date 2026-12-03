@@ -71,7 +71,10 @@ pub fn gather_usb_devices() -> Result<Vec<UsbDevice>> {
 #[allow(dead_code)] // used once USB enumeration (WMI / sysfs) is implemented
 fn lookup_usb_name(vid: u16, pid: u16) -> (String, String) {
     if let Some(device) = Device::from_vid_pid(vid, pid) {
-        (device.vendor().name().to_string(), device.name().to_string())
+        (
+            device.vendor().name().to_string(),
+            device.name().to_string(),
+        )
     } else {
         (
             format!("Unknown ({:04X})", vid),

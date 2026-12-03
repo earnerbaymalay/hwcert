@@ -12,7 +12,14 @@ const MM_TO_PT: f32 = 72.0 / 25.4;
 /// Payload lines printed before truncating; the signed JSON stays the source of truth.
 const MAX_PAYLOAD_LINES: usize = 45;
 
-fn push_text(ops: &mut Vec<Operation>, font_key: &str, size_pt: f32, x_mm: f32, y_mm: f32, text: &str) {
+fn push_text(
+    ops: &mut Vec<Operation>,
+    font_key: &str,
+    size_pt: f32,
+    x_mm: f32,
+    y_mm: f32,
+    text: &str,
+) {
     ops.push(Operation::new("BT", vec![]));
     ops.push(Operation::new("Tf", vec![font_key.into(), size_pt.into()]));
     ops.push(Operation::new(
@@ -25,7 +32,10 @@ fn push_text(ops: &mut Vec<Operation>, font_key: &str, size_pt: f32, x_mm: f32, 
 
 /// Render a one-page certificate: title, `signature_hex` as text and as a QR code,
 /// and the start of the pretty-printed payload.
-pub fn generate_certificate_pdf(payload: &serde_json::Value, signature_hex: &str) -> Result<Vec<u8>> {
+pub fn generate_certificate_pdf(
+    payload: &serde_json::Value,
+    signature_hex: &str,
+) -> Result<Vec<u8>> {
     let pdf_err = |e: lopdf::Error| CertError::PdfGen(e.to_string());
 
     let mut doc = Document::with_version("1.5");
@@ -51,10 +61,24 @@ pub fn generate_certificate_pdf(payload: &serde_json::Value, signature_hex: &str
 
     let mut ops = Vec::new();
 
-    push_text(&mut ops, "F1", 22.0, MARGIN_MM, PAGE_H_MM - 30.0, "HWCert Certificate");
+    push_text(
+        &mut ops,
+        "F1",
+        22.0,
+        MARGIN_MM,
+        PAGE_H_MM - 30.0,
+        "HWCert Certificate",
+    );
 
     // Signature, wrapped to fit beside the QR code.
-    push_text(&mut ops, "F1", 10.0, MARGIN_MM, PAGE_H_MM - 42.0, "Ed25519 signature:");
+    push_text(
+        &mut ops,
+        "F1",
+        10.0,
+        MARGIN_MM,
+        PAGE_H_MM - 42.0,
+        "Ed25519 signature:",
+    );
     let sig_chars: Vec<char> = signature_hex.chars().collect();
     for (i, chunk) in sig_chars.chunks(32).enumerate() {
         let line: String = chunk.iter().collect();
@@ -82,7 +106,12 @@ pub fn generate_certificate_pdf(payload: &serde_json::Value, signature_hex: &str
                 let by_pt = (qr_top - (y + 1) as f32 * module) * MM_TO_PT;
                 ops.push(Operation::new(
                     "re",
-                    vec![lx_pt.into(), by_pt.into(), module_pt.into(), module_pt.into()],
+                    vec![
+                        lx_pt.into(),
+                        by_pt.into(),
+                        module_pt.into(),
+                        module_pt.into(),
+                    ],
                 ));
                 has_dark_modules = true;
             }
@@ -152,9 +181,11 @@ mod tests {
 
     #[test]
     fn renders_pdf() {
-        let pdf =
-            generate_certificate_pdf(&serde_json::json!({"cpu": "test"}), "ab".repeat(64).as_str())
-                .unwrap();
+        let pdf = generate_certificate_pdf(
+            &serde_json::json!({"cpu": "test"}),
+            "ab".repeat(64).as_str(),
+        )
+        .unwrap();
         assert!(pdf.starts_with(b"%PDF-"));
         assert!(pdf.len() > 1000);
         let parsed = Document::load_mem(&pdf).expect("generated PDF should parse cleanly");

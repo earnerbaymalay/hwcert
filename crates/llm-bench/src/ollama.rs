@@ -20,14 +20,21 @@ pub struct OllamaRun {
 pub fn brain_defaults() -> (String, String) {
     match palexus_brain_schema::BrainConfig::load() {
         Ok(b) => (b.inference.ollama_url, b.inference.default_model),
-        Err(_) => (ollama_client::DEFAULT_URL.to_string(), "qwen2.5-coder:1.5b".to_string()),
+        Err(_) => (
+            ollama_client::DEFAULT_URL.to_string(),
+            "qwen2.5-coder:1.5b".to_string(),
+        ),
     }
 }
 
 pub async fn run(config: &BenchConfig) -> Result<OllamaRun> {
     let (brain_url, brain_model) = brain_defaults();
     let endpoint = config.endpoint.clone().unwrap_or(brain_url);
-    let model = if config.model_path.trim().is_empty() { brain_model } else { config.model_path.clone() };
+    let model = if config.model_path.trim().is_empty() {
+        brain_model
+    } else {
+        config.model_path.clone()
+    };
     let client = Client::new(&endpoint);
 
     let options = Options {
@@ -45,7 +52,10 @@ pub async fn run(config: &BenchConfig) -> Result<OllamaRun> {
     // Warmup also loads the model, so a missing model or dead server fails fast here.
     let mut cold_load_ms = 0.0;
     for i in 0..config.warmup_runs.max(1) {
-        let r = client.generate(&req).await.map_err(|e| BenchError::Inference(format!("{model} @ {endpoint}: {e}")))?;
+        let r = client
+            .generate(&req)
+            .await
+            .map_err(|e| BenchError::Inference(format!("{model} @ {endpoint}: {e}")))?;
         if i == 0 {
             cold_load_ms = r.metrics.load_duration as f64 / 1e6;
         }
@@ -55,7 +65,9 @@ pub async fn run(config: &BenchConfig) -> Result<OllamaRun> {
     let mut errors = Vec::new();
     for i in 0..config.num_runs {
         match client.generate(&req).await {
-            Ok(r) if r.metrics.eval_count == 0 => errors.push(format!("run {i}: model produced no tokens")),
+            Ok(r) if r.metrics.eval_count == 0 => {
+                errors.push(format!("run {i}: model produced no tokens"))
+            }
             Ok(r) => runs.push(r.metrics),
             Err(e) => errors.push(format!("run {i}: {e}")),
         }
@@ -66,7 +78,9 @@ pub async fn run(config: &BenchConfig) -> Result<OllamaRun> {
 
     Ok(OllamaRun {
         token_metrics: aggregate(&runs),
-        latency_metrics: LatencyMetrics::from_latencies_ms(&runs.iter().map(Metrics::total_ms).collect::<Vec<_>>()),
+        latency_metrics: LatencyMetrics::from_latencies_ms(
+            &runs.iter().map(Metrics::total_ms).collect::<Vec<_>>(),
+        ),
         model,
         endpoint,
         cold_load_ms,

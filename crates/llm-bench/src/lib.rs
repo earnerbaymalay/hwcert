@@ -2,18 +2,18 @@
 //! Ollama backend (default, via the shared `ollama-client`) is implemented;
 //! llama.cpp, candle and ONNX Runtime backends are still stubs.
 
+pub mod candle;
 #[cfg(feature = "llama")]
 pub mod llama_cpp;
-#[cfg(feature = "onnx")]
-pub mod onnx;
-pub mod candle;
 pub mod metrics;
 pub mod ollama;
+#[cfg(feature = "onnx")]
+pub mod onnx;
 pub mod runner;
 pub mod tokenizer;
 
-use chrono::{DateTime, Utc};
 pub use crate::runner::BenchRunner;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use uuid::Uuid;
@@ -61,7 +61,8 @@ impl Backend {
             "llama.cpp" => Ok(Backend::LlamaCpp),
             #[cfg(not(feature = "llama"))]
             "llama.cpp" => Err(BenchError::Config(
-                "backend 'llama.cpp' is not compiled in (rebuild with --features llama)".to_string(),
+                "backend 'llama.cpp' is not compiled in (rebuild with --features llama)"
+                    .to_string(),
             )),
             #[cfg(feature = "onnx")]
             "onnx" => Ok(Backend::OnnxRuntime),
@@ -69,7 +70,9 @@ impl Backend {
             "onnx" => Err(BenchError::Config(
                 "backend 'onnx' is not compiled in (rebuild with --features onnx)".to_string(),
             )),
-            other => Err(BenchError::Config(format!("unknown backend '{other}' (ollama, candle, llama.cpp, onnx)"))),
+            other => Err(BenchError::Config(format!(
+                "unknown backend '{other}' (ollama, candle, llama.cpp, onnx)"
+            ))),
         }
     }
 }
@@ -208,6 +211,9 @@ mod tests {
         assert!(matches!(Backend::parse("ollama").unwrap(), Backend::Ollama));
         assert!(Backend::parse("nope").is_err());
         #[cfg(not(feature = "llama"))]
-        assert!(Backend::parse("llama.cpp").unwrap_err().to_string().contains("--features llama"));
+        assert!(Backend::parse("llama.cpp")
+            .unwrap_err()
+            .to_string()
+            .contains("--features llama"));
     }
 }
