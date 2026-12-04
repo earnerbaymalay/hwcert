@@ -80,7 +80,7 @@ base64 = "0.22"
 hex = "0.4"
 png = "0.17"
 zeroize = "1.8"
-getrandom = { version = "0.2", features = ["std"] }
+getrandom = { version = "0.4", features = ["std"] }
 blake3 = "1"
 
 [profile.dev]
