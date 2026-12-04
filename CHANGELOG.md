@@ -7,47 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- 
-
-### Changed
-- 
-
-### Deprecated
-- 
-
-### Removed
-- 
-
-### Fixed
-- 
-
-### Security
-- 
-
 ---
 
-## [0.1.0] - YYYY-MM-DD
+## [1.0.0] - 2026-12-04
 
 ### Added
-- Initial release
-- Feature 1
-- Feature 2
+- **6-crate diagnostic & signing workspace** (`hw-inventory`, `hw-stress`, `llm-bench`, `fw-check`, `cert-gen`, `diagbox`) plus the `hwcert-tauri` desktop UI (`crates/tauri-app`).
+- **Ed25519 certificate generation & verification** (`cert-gen`) with JSON payload signing, QR PNG generation, and one-page PDF certificate export.
+- **End-to-end CLI roundtrip & tamper-detection tests** (`crates/diagbox/tests/e2e_cert_roundtrip.rs`) covering `gen-key` (random & deterministic `--seed`), `inventory`, `cert`, `verify`, tampered payload rejection, wrong public key rejection, and optional cross-verification against `hwcert-verifier`.
+- **Portable build & prerequisite tooling**: pinned `palexus-shared` git dependencies (`ollama-client`, `palexus-brain-schema`) to commit `dec71ba`, added `scripts/prereqs.mjs` guided prerequisite checker, and added `CODEOWNERS` (#22).
 
 ### Changed
-- 
-
-### Deprecated
-- 
-
-### Removed
-- 
+- **Relicensed under Apache-2.0** with `NOTICE` and attribution terms (#23).
+- **Streamlined CI** across `ubuntu-latest` and `windows-latest` running `cargo clippy --workspace --exclude hwcert-tauri --all-targets` and `cargo test --workspace --exclude hwcert-tauri` (#24).
+- Bumped workspace package version and `hwcert-tauri` bundle version to `1.0.0`.
 
 ### Fixed
-- 
-
-### Security
-- 
+- Fixed `diagbox gen-key` to write matching `<output>.pub` public key files for `verify -p`.
+- Fixed `clippy` and `rustfmt` issues across `llm-bench` (`llama_cpp.rs`), `cert-gen`, and `hw-inventory` (`#24`), and suppressed Linux-only `dead_code` warning on `gather_nvidia_gpus` in `crates/hw-inventory/src/gpu.rs` so `ubuntu-latest` CI passes cleanly.
 
 ---
 
