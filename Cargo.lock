@@ -702,7 +702,7 @@ dependencies = [
 
 [[package]]
 name = "cert-gen"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -1323,7 +1323,7 @@ dependencies = [
 
 [[package]]
 name = "diagbox"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "cert-gen",
@@ -2003,7 +2003,7 @@ dependencies = [
 
 [[package]]
 name = "fw-check"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "reqwest 0.12.28",
@@ -2575,7 +2575,7 @@ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
 name = "hw-inventory"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "nvml-wrapper",
@@ -2590,7 +2590,7 @@ dependencies = [
 
 [[package]]
 name = "hw-stress"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "getrandom 0.2.17",
@@ -2603,7 +2603,7 @@ dependencies = [
 
 [[package]]
 name = "hwcert-tauri"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "cert-gen",
@@ -3374,7 +3374,7 @@ dependencies = [
 
 [[package]]
 name = "llm-bench"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "candle-core",
  "chrono",
