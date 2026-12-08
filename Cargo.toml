@@ -58,7 +58,7 @@ ollama-client = { git = "https://github.com/earnerbaymalay/palexus-shared", rev 
 palexus-brain-schema = { git = "https://github.com/earnerbaymalay/palexus-shared", rev = "dec71bac8c524c5d1b040414b2e8f3e6bb956f74" }
 
 # Cert Gen
-ed25519-dalek = "2"
+ed25519-dalek = "3"
 qrcodegen = "1.8"
 lopdf = { version = "0.48", default-features = false }
 chrono = { version = "0.4", features = ["serde"] }
