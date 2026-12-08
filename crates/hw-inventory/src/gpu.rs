@@ -44,6 +44,7 @@ pub fn gather_gpu_info() -> Result<Vec<GpuInfo>> {
     Ok(gpus)
 }
 
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn gather_nvidia_gpus() -> Result<Vec<GpuInfo>> {
     #[cfg(feature = "nvml")]
     {
