@@ -146,7 +146,7 @@ impl CpuStress {
         // Simulate crypto operations
         for _ in 0..10_000 {
             let mut data = vec![0u8; 32];
-            getrandom::getrandom(&mut data).unwrap_or_else(|_| {
+            getrandom::fill(&mut data).unwrap_or_else(|_| {
                 errors.fetch_add(1, Ordering::Relaxed);
                 data.fill(0);
             });
