@@ -23,7 +23,7 @@ pub struct SystemInfo {
 }
 
 pub fn gather_system_info() -> Result<SystemInfo> {
-    let mut sys = System::new();
+    let mut sys = System::new()?;
     sys.refresh_memory();
 
     Ok(SystemInfo {
@@ -34,8 +34,8 @@ pub fn gather_system_info() -> Result<SystemInfo> {
         os_build: System::long_os_version().unwrap_or_default(),
         kernel_version: System::kernel_version().unwrap_or_default(),
         architecture: std::env::consts::ARCH.to_string(),
-        uptime: System::uptime(),
-        boot_time: System::boot_time(),
+        uptime: System::uptime().unwrap_or(0),
+        boot_time: System::boot_time().unwrap_or(0),
         total_memory: sys.total_memory(),
         used_memory: sys.used_memory(),
         total_swap: sys.total_swap(),

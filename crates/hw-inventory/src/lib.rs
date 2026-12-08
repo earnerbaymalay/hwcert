@@ -59,6 +59,12 @@ pub enum InventoryError {
 
 pub type Result<T> = std::result::Result<T, InventoryError>;
 
+impl From<sysinfo::Error> for InventoryError {
+    fn from(err: sysinfo::Error) -> Self {
+        Self::Sysinfo(err.to_string())
+    }
+}
+
 /// Gather complete hardware inventory
 pub async fn gather_inventory() -> Result<HardwareInventory> {
     let system = system::gather_system_info()?;
