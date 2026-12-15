@@ -1,7 +1,7 @@
 //! Disk stress testing
 
 use crate::{DiskPattern, DiskStressConfig, DiskStressResult, Result, StressError};
-use rand::Rng;
+use rand::RngExt;
 use std::fs::OpenOptions;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::Path;
@@ -156,17 +156,17 @@ impl DiskStress {
 
         let mut buffer = vec![0u8; block_size];
         let file_size = file.metadata().expect("Failed to get metadata").len();
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let start = Instant::now();
 
         while start.elapsed() < duration {
             let offset = match pattern {
                 DiskPattern::SequentialRead | DiskPattern::SequentialWrite => {
                     // Sequential - round robin
-                    rng.gen_range(0..file_size / block_size as u64) * block_size as u64
+                    rng.random_range(0..file_size / block_size as u64) * block_size as u64
                 }
                 DiskPattern::RandomRead | DiskPattern::RandomWrite | DiskPattern::Mixed => {
-                    rng.gen_range(0..file_size / block_size as u64) * block_size as u64
+                    rng.random_range(0..file_size / block_size as u64) * block_size as u64
                 }
             };
 
@@ -190,7 +190,7 @@ impl DiskStress {
                     write_ops.fetch_add(1, Ordering::Relaxed);
                 }
                 DiskPattern::Mixed => {
-                    if rng.gen_bool(0.5) {
+                    if rng.random_bool(0.5) {
                         file.read_exact(&mut buffer).expect("Read failed");
                         read_bytes.fetch_add(block_size as u64, Ordering::Relaxed);
                         read_ops.fetch_add(1, Ordering::Relaxed);

@@ -1,7 +1,7 @@
 //! Memory stress testing
 
 use crate::{MemoryPattern, MemoryStressConfig, MemoryStressResult, Result};
-use rand::Rng;
+use rand::RngExt;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -148,10 +148,10 @@ impl MemoryStress {
         duration: Duration,
     ) {
         let start = Instant::now();
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
         while start.elapsed() < duration {
-            let offset = rng.gen_range(0..size);
+            let offset = rng.random_range(0..size);
             let access_ptr = ptr + offset;
             let access_start = Instant::now();
 
