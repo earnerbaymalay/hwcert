@@ -29,7 +29,7 @@ pub struct MemoryModule {
 }
 
 pub fn gather_memory_info() -> Result<MemoryInfo> {
-    let mut sys = System::new_all();
+    let mut sys = System::new_all()?;
     sys.refresh_memory();
 
     // TODO: sysinfo exposes no DIMM data; read modules from SMBIOS type 17 / WMI Win32_PhysicalMemory

@@ -32,11 +32,11 @@ pub struct SmartData {
 }
 
 pub fn gather_storage_info() -> Result<Vec<StorageInfo>> {
-    let disks = Disks::new_with_refreshed_list();
+    let disks = Disks::new_with_refreshed_list()?;
 
     let mut storage = Vec::new();
 
-    for disk in disks.list() {
+    for disk in &disks {
         let smart_data = if !matches!(disk.kind(), DiskKind::Unknown(_)) {
             gather_smart_data(disk).ok()
         } else {
